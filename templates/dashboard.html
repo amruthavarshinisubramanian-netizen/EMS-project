@@ -1,0 +1,33 @@
+<h2>Dashboard</h2>
+
+<input id="search" onkeyup="f()" placeholder="Search">
+
+<a href="/add">Add</a> | <a href="/logout">Logout</a>
+
+<table border="1" id="t">
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Dept</th><th>Action</th></tr>
+
+{% for e in employees %}
+<tr>
+<td>{{e[0]}}</td>
+<td>{{e[1]}}</td>
+<td>{{e[2]}}</td>
+<td>{{e[3]}}</td>
+<td>{{e[4]}}</td>
+<td>
+<a href="/edit/{{e[0]}}">Edit</a>
+<a href="/delete/{{e[0]}}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<script>
+function f(){
+let i=document.getElementById("search").value.toLowerCase();
+let r=document.querySelectorAll("#t tr");
+for(let j=1;j<r.length;j++){
+r[j].style.display=r[j].innerText.toLowerCase().includes(i)?"":"none";
+}
+}
+</script>
